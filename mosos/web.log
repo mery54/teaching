@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=latex 2026.1.17)  8 DEC 2026 18:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=latex 2026.1.17)  8 DEC 2026 21:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1808,6 +1808,8 @@ MasterinCompurerScienceoftheUniversityofLorraineacademicyear20262027.html ---
 ]
 
 [20]
+
+[21]
 \openout15 = `web.tmp'.
 
 (./web.tmp)
@@ -1817,7 +1819,7 @@ MasterinCompurerScienceoftheUniversityofLorraineacademicyear20262027.html ---
 --- file Tutorials1.html ---
 
 
-[21
+[22
 
 ]
 \openout15 = `web.tmp'.
@@ -1829,11 +1831,11 @@ MasterinCompurerScienceoftheUniversityofLorraineacademicyear20262027.html ---
 --- file EventBModels1.html ---
 
 
-[22
+[23
 
 ]
 
-[23]
+[24]
 \openout15 = `web.tmp'.
 
 (./web.tmp)
@@ -1843,7 +1845,7 @@ MasterinCompurerScienceoftheUniversityofLorraineacademicyear20262027.html ---
 --- file Project.html ---
 
 
-[24
+[25
 
 ]
 \openout15 = `web.tmp'.
@@ -1856,7 +1858,7 @@ MasterinCompurerScienceoftheUniversityofLorraineacademicyear20262027.html ---
 asedsystemsforMasterinComp.html ---
 
 
-[25
+[26
 
 ]
 \openout15 = `web.tmp'.
@@ -1876,7 +1878,7 @@ asedsystemsforMasterinComp.html ---
 --- file Documentation.html ---
 
 
-[26
+[27
 
 ]
 \openout15 = `web.tmp'.
@@ -1888,7 +1890,7 @@ asedsystemsforMasterinComp.html ---
 --- file Slidesforthecourse20202021.html ---
 
 
-[27
+[28
 
 ]
 \openout15 = `web.tmp'.
@@ -1900,7 +1902,7 @@ asedsystemsforMasterinComp.html ---
 --- file Slidesforthecourse20212022.html ---
 
 
-[28
+[29
 
 ]
 \openout15 = `web.tmp'.
@@ -1912,7 +1914,7 @@ asedsystemsforMasterinComp.html ---
 --- file Tutorials2.html ---
 
 
-[29
+[30
 
 ]
 \openout15 = `web.tmp'.
@@ -1924,7 +1926,7 @@ asedsystemsforMasterinComp.html ---
 --- file EventBModels2.html ---
 
 
-[30
+[31
 
 ]
 \openout15 = `web.tmp'.
@@ -1944,11 +1946,11 @@ asedsystemsforMasterinComp.html ---
 --- file SlidesforthecourseEMU.html ---
 
 
-[31
+[32
 
 ]
 
-[32]
+[33]
 \openout15 = `web.tmp'.
 
 (./web.tmp)
@@ -1958,7 +1960,7 @@ asedsystemsforMasterinComp.html ---
 --- file TutorialsforEMU.html ---
 
 
-[33
+[34
 
 ]
 \openout15 = `web.tmp'.
@@ -1979,11 +1981,11 @@ dsystemsforMasterinCompurerScienceoftheUniversityofLorraine.html ---
 --- file Slidesofthecourse1.html ---
 
 
-[34
+[35
 
 ]
 
-[35]
+[36]
 \openout15 = `web.tmp'.
 
 (./web.tmp)
@@ -1993,7 +1995,7 @@ dsystemsforMasterinCompurerScienceoftheUniversityofLorraine.html ---
 --- file Tutorials3.html ---
 
 
-[36
+[37
 
 ]
 \openout15 = `web.tmp'.
@@ -2005,11 +2007,11 @@ dsystemsforMasterinCompurerScienceoftheUniversityofLorraine.html ---
 --- file EventBModels3.html ---
 
 
-[37
+[38
 
 ]
 
-[38]
+[39]
 \openout15 = `web.tmp'.
 
 (./web.tmp)
@@ -2019,7 +2021,7 @@ dsystemsforMasterinCompurerScienceoftheUniversityofLorraine.html ---
 --- file Project1.html ---
 
 
-[39
+[40
 
 ]
 \openout15 = `web.tmp'.
@@ -2032,7 +2034,7 @@ dsystemsforMasterinCompurerScienceoftheUniversityofLorraine.html ---
 asedsystemsforMasterinComp1.html ---
 (./web.bbl
 
-[40
+[41
 
 ]
 \openout15 = `web.tmp'.
@@ -2044,11 +2046,11 @@ asedsystemsforMasterinComp1.html ---
 --- file refname.html ---
 )
 
-[41
+[42
 
 ]
 
-[42
+[43
 
 ] (./web.aux)
  ***********
@@ -2068,4 +2070,4 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  123i,8n,149p,999b,762s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on web.dvi (42 pages, 221476 bytes).
+Output written on web.dvi (43 pages, 221964 bytes).
