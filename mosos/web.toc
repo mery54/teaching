@@ -31,6 +31,7 @@
 \contentsline {subsubsection}{\numberline {4.1.7} Lecture 7 \href {http://mery54.github.io/teaching/mosos/lecturesnotes/mastercm7.pdf}{link}}{8}{subsubsection.4.1.7}%
 \contentsline {subsubsection}{\numberline {4.1.8} Lecture 8 \href {http://mery54.github.io/teaching/mosos/lecturesnotes/mastercm8.pdf}{link}}{8}{subsubsection.4.1.8}%
 \contentsline {subsubsection}{\numberline {4.1.9} Lecture 9 \href {http://mery54.github.io/teaching/mosos/lecturesnotes/mastercm9.pdf}{link}}{8}{subsubsection.4.1.9}%
+\contentsline {subsubsection}{\numberline {4.1.10}Examples of Event-B Models}{8}{subsubsection.4.1.10}%
 \contentsline {subsection}{\numberline {4.2}Tutorials}{8}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Event-B Models}{8}{subsection.4.3}%
 \contentsline {subsubsection}{\numberline {4.3.1}Event-B Archives for the lectures}{8}{subsubsection.4.3.1}%
