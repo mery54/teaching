@@ -105,6 +105,10 @@
 
 ("sec:slides-course" "s" nil "/Users/mery/lectures/mosos/webmosos/web.tex" nil "")
 
+(toc "toc" "        3.1.1 Examples of Event-B Models" "/Users/mery/lectures/mosos/webmosos/web.tex" nil 4 "3.1.1" "\\subsubsection{Examples of Event-B Models}" 21186)
+
+("sec:examples-event-b" "s" nil "/Users/mery/lectures/mosos/webmosos/web.tex" nil "")
+
 (toc "toc" "      3.2 Lecture 1 \\href{http://mery54.github.io/teaching/mosos/lecturesnotes/masterillect1-1.pdf}{The Modell" "/Users/mery/lectures/mosos/webmosos/web.tex" nil 3 "3.2" "\\subsection{Lecture 1 
   \\href{http://mery54.github.io/teaching/mosos/lecturesnotes/masterillect1-1.pdf}{The 
     Modelling Language Event-B}.}" 5195)
