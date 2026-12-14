@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=latex 2026.1.17)  14 DEC 2026 16:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=latex 2026.1.17)  14 DEC 2026 22:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1735,8 +1735,6 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 [13
 
 ]
-
-[14]
 \openout15 = `web.tmp'.
 
 (./web.tmp)
@@ -1746,7 +1744,7 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 --- file ProjetMVSI.html ---
 
 
-[15
+[14
 
 ]
 \openout15 = `web.tmp'.
@@ -1766,7 +1764,7 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 --- file TD1.html ---
 
 
-[16
+[15
 
 ]
 \openout15 = `web.tmp'.
@@ -1778,7 +1776,7 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 --- file TD2.html ---
 
 
-[17
+[16
 
 ]
 \openout15 = `web.tmp'.
@@ -1790,7 +1788,7 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 --- file TD4.html ---
 
 
-[18
+[17
 
 ]
 \openout15 = `web.tmp'.
@@ -1802,7 +1800,7 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 --- file TD3.html ---
 
 
-[19
+[18
 
 ]
 \openout15 = `web.tmp'.
@@ -1814,7 +1812,7 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 --- file Annalesdesexamenspassés.html ---
 (./web.bbl
 
-[20
+[19
 
 ]
 \openout15 = `web.tmp'.
@@ -1826,11 +1824,11 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 --- file refname.html ---
 )
 
-[21
+[20
 
 ]
 
-[22
+[21
 
 ] (./web.aux)
  ***********
@@ -1847,4 +1845,4 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  123i,8n,149p,903b,762s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on web.dvi (22 pages, 110756 bytes).
+Output written on web.dvi (21 pages, 108180 bytes).
