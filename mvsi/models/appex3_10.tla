@@ -1,139 +1,161 @@
-------------------------------- MODULE appex3_10 -------------------------------
-(* computing the maximum value of an array f *)
+-------------------------------- MODULE appex3_10  --------------------------------
+(* Maximum of a list f[0..n-1], annotated (algorithm algo:amaximum).
+   F, N, M, I of the algorithm are f, n, m, i; f and n are constants,
+   i0 and m0 are the initial values of i and m.                              *)
+EXTENDS Naturals, Integers, TLC
+CONSTANTS n, f, i0, m0
+typeInt(u) == u \in Int
+Pre == n \in Nat /\ n >= 1 /\ f \in [0..n-1 -> Nat]
+ASSUME Pre
+(* ran(f[a..b]): the values of f between a and b *)
+ran(a, b) == {f[j] : j \in a..b}
 
-EXTENDS Naturals, TLC,Integers
-CONSTANTS undef,n0,f0,i0,m0,min,max
-VARIABLES n,f,m,i,pc
---------------------------------
-def0 == [j \in 0..n0-1 |-> n0-j]
+---------------------------------------------------------------------
+(* --algorithm amaximum {
+  variables i = i0, m = m0;
+{
+l0: assert Pre /\ i = i0 /\ m = m0;
+    m := f[0];
+l1: assert Pre /\ i = i0 /\ m = f[0];
+    i := 1;
+l2: assert Pre /\ i = 1 /\ m \in Nat /\ m \in ran(0, i-1)
+           /\ \A j \in 0..i-1 : f[j] <= m;
+lw: while (i < n) {
+    l3: assert Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i-1)
+               /\ \A j \in 0..i-1 : f[j] <= m;
+        if (f[i] > m) {
+        l4: assert Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i-1)
+                   /\ (\A j \in 0..i-1 : f[j] <= m) /\ f[i] > m;
+            m := f[i];
+        l5: assert Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i)
+                   /\ \A j \in 0..i : f[j] <= m;
+        };
+    l6: assert Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i)
+               /\ \A j \in 0..i : f[j] <= m;
+        i := i + 1;
+    l7: assert Pre /\ i \in 2..n /\ m \in Nat /\ m \in ran(0, i-1)
+               /\ \A j \in 0..i-1 : f[j] <= m;
+    };
+l8: assert Pre /\ i = n /\ m \in Nat /\ m \in ran(0, n-1)
+           /\ \A j \in 0..n-1 : f[j] <= m;
+}
+}
+*)
+\* BEGIN TRANSLATION (chksum(pcal) = "a0bb9d6c" /\ chksum(tla) = "5d6491d4")
+VARIABLES i, m, pc
 
---------------------------------
-(* precondition *)
+vars == << i, m, pc >>
 
-ASSUME n0 \in Nat /\ n0 # 0  /\ f0 = def0 /\ i0 \in Int
-
-Init == /\ i = i0
+Init == (* Global variables *)
+        /\ i = i0
         /\ m = m0
-        /\ f=f0
-        /\ n=n0
         /\ pc = "l0"
-----------------------------------        
-l0l1 == /\ pc = "l0" 
-        /\ m' = f[0]
-        /\ pc'= "l1"
-        /\ UNCHANGED <<n,f,i>>
-   
-        
-l1l2 == /\ pc = "l1"
-        /\ i' = 1
-        /\ pc'= "l2"  
-        /\ UNCHANGED <<n,f,m>>
-            
-             
-l2l3 == /\ pc = "l2"
-        /\ i < n
-        /\ pc'= "l3"
-        /\ UNCHANGED <<n,f,m,i>>
-   
-           
-l2l8 == /\ pc = "l2"
-        /\ (i \geq n)
-        /\ m' = m
-        /\ i' = i
-        /\ pc'= "l8"
-        /\ UNCHANGED <<n,f>>
-          
-l3l4 == /\ pc = "l3"
-        /\ f[i] > m
-        /\ m' = m
-        /\ i' = i
-        /\ pc'= "l4"
-        /\ UNCHANGED <<n,f>>
-           
-        
-l3l6 == /\ pc = "l3"
-        /\ (f[i] \leq m)
-        /\ m' = m
-        /\ i' = i
-        /\ pc'= "l6"
-        /\ UNCHANGED <<n,f>>
-   
-l4l5 == /\ pc = "l4"
-        /\ m' = f[i]
-        /\ i' = i
-        /\ pc'= "l5"
-        /\ UNCHANGED <<n,f>>
-   
-          
-l5l6 == /\ pc = "l5"
-        /\ m' = m
-        /\ i' = i
-        /\ pc'= "l6"
-        /\ UNCHANGED <<n,f>>
-           
-l6l7 == /\ pc = "l6"
-        /\ m' = m
-        /\ i' = i + 1
-        /\ pc'= "l7"
-       /\ UNCHANGED <<n,f>>
-           
-        
-l7l3 == /\ pc = "l7"
-        /\ i < n 
-        /\ m' = m
-        /\ i' = i
-        /\ pc= "l3"
-        /\ UNCHANGED <<n,f>>
-    
- l7l8 == 
-        /\ pc = "l7"
-        /\ i \geq n 
-        /\ m' = m
-        /\ i' = i
-        /\ pc'= "l8"
-        /\ UNCHANGED <<n,f>>
-   
- 
- 
-Next == \/ l0l1
-        \/ l1l2
-        \/ l2l3
-        \/ l2l8
-        \/ l3l4
-        \/ l3l6
-        \/ l4l5
-        \/ l5l6
-        \/ l6l7
-        \/ l7l3
-        \/ l7l8
-        \/ UNCHANGED <<n,m,i,f,pc>>
- 
-pre0 == n0 \in Nat /\ n0 # 0  /\ f0 = def0 /\ i0 \in Int
-pre1 == f=f0 /\ n=n0 /\ pre0
 
-   zinf == min..max
-  ninf == 0..max
-  
-  
-  Dl0l1 ==  0\leq 0 /\ 0 \leq n0-1
-  Dl1l2 == 1 \in zinf
- inv ==
-   /\ pc \in {"l0","l1","l2","l3","l4","l5","l6","l7","l8"}
-   /\ n \in Int /\ f = def0 /\ i \in Int /\ m \in Int 
-   /\ pc="l0" =>   f=f0 /\ n=n0 /\ m=m0 /\ i = i0/\ pre0 /\ Dl0l1
-   /\ pc="l1" =>  f=f0 /\ n=n0 /\ m=f[0] /\ i = i0 /\ pre0 /\ Dl1l2
-   /\ pc ="l2" =>f=f0 /\ n=n0 /\ m=f[0] /\ i = 1 /\ pre0
-   /\ pc="l3" =>  (\E j \in 0..i-1 : f[j]=m) /\ (\A k \in 0..i-1: f[k] \leq m) /\ (i < n) /\  pre1
-   /\ pc="l4" =>  (\E j \in 0..i-1 : f[j]=m) /\ (\A k \in 0..i-1: f[k] \leq m) /\ (i < n) /\ (f[i]>m) /\pre1
-   /\ pc="l5"  =>  (\E j \in 0..i-1 : f[j]=m) /\ (\A k \in 0..i: f[k] \leq m) /\ (i < n) /\ (f[i]>m) /\pre1
-   /\ pc="l6" =>   (\E j \in 0..i : f[j]=m) /\ (\A k \in 0..i: f[k] \leq m)  /\pre1
-   /\ pc="l7" =>   (\E j \in 0..i-1 : f[j]=m) /\ (\A k \in 0..i-1: f[k] \leq m) /\ (i \leq n)  /\pre1
-   /\ pc="l8" =>   (\E j \in 0..i-1 : f[j]=m) /\ (\A k \in 0..i: f[k] \leq m)  /\pre1 /\ i=n
-   
- 
-  
-runtimeerrors ==  m \in zinf /\ i \in zinf /\ n \in zinf
+l0 == /\ pc = "l0"
+      /\ Assert(Pre /\ i = i0 /\ m = m0, 
+                "Failure of assertion at line 17, column 5.")
+      /\ m' = f[0]
+      /\ pc' = "l1"
+      /\ i' = i
 
+l1 == /\ pc = "l1"
+      /\ Assert(Pre /\ i = i0 /\ m = f[0], 
+                "Failure of assertion at line 19, column 5.")
+      /\ i' = 1
+      /\ pc' = "l2"
+      /\ m' = m
 
+l2 == /\ pc = "l2"
+      /\ Assert(Pre /\ i = 1 /\ m \in Nat /\ m \in ran(0, i-1)
+                /\ \A j \in 0..i-1 : f[j] <= m, 
+                "Failure of assertion at line 21, column 5.")
+      /\ pc' = "lw"
+      /\ UNCHANGED << i, m >>
+
+lw == /\ pc = "lw"
+      /\ IF i < n
+            THEN /\ pc' = "l3"
+            ELSE /\ pc' = "l8"
+      /\ UNCHANGED << i, m >>
+
+l3 == /\ pc = "l3"
+      /\ Assert(Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i-1)
+                /\ \A j \in 0..i-1 : f[j] <= m, 
+                "Failure of assertion at line 24, column 9.")
+      /\ IF f[i] > m
+            THEN /\ pc' = "l4"
+            ELSE /\ pc' = "l6"
+      /\ UNCHANGED << i, m >>
+
+l4 == /\ pc = "l4"
+      /\ Assert(Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i-1)
+                /\ (\A j \in 0..i-1 : f[j] <= m) /\ f[i] > m, 
+                "Failure of assertion at line 27, column 13.")
+      /\ m' = f[i]
+      /\ pc' = "l5"
+      /\ i' = i
+
+l5 == /\ pc = "l5"
+      /\ Assert(Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i)
+                /\ \A j \in 0..i : f[j] <= m, 
+                "Failure of assertion at line 30, column 13.")
+      /\ pc' = "l6"
+      /\ UNCHANGED << i, m >>
+
+l6 == /\ pc = "l6"
+      /\ Assert(Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i)
+                /\ \A j \in 0..i : f[j] <= m, 
+                "Failure of assertion at line 33, column 9.")
+      /\ i' = i + 1
+      /\ pc' = "l7"
+      /\ m' = m
+
+l7 == /\ pc = "l7"
+      /\ Assert(Pre /\ i \in 2..n /\ m \in Nat /\ m \in ran(0, i-1)
+                /\ \A j \in 0..i-1 : f[j] <= m, 
+                "Failure of assertion at line 36, column 9.")
+      /\ pc' = "lw"
+      /\ UNCHANGED << i, m >>
+
+l8 == /\ pc = "l8"
+      /\ Assert(Pre /\ i = n /\ m \in Nat /\ m \in ran(0, n-1)
+                /\ \A j \in 0..n-1 : f[j] <= m, 
+                "Failure of assertion at line 39, column 5.")
+      /\ pc' = "Done"
+      /\ UNCHANGED << i, m >>
+
+(* Allow infinite stuttering to prevent deadlock on termination. *)
+Terminating == pc = "Done" /\ UNCHANGED vars
+
+Next == l0 \/ l1 \/ l2 \/ lw \/ l3 \/ l4 \/ l5 \/ l6 \/ l7 \/ l8
+           \/ Terminating
+
+Spec == Init /\ [][Next]_vars
+
+Termination == <>(pc = "Done")
+
+\* END TRANSLATION
+
+----------------------
+(* The annotations as an invariant: at each label, its assertion. *)
+inv ==
+    /\ typeInt(i) /\ typeInt(m)
+    /\ pc \in {"l0","l1","l2","lw","l3","l4","l5","l6","l7","l8","Done"}
+    /\ pc="l0" => Pre /\ i = i0 /\ m = m0
+    /\ pc="l1" => Pre /\ i = i0 /\ m = f[0]
+    /\ pc="l2" => Pre /\ i = 1 /\ m \in Nat /\ m \in ran(0, i-1) /\ \A j \in 0..i-1 : f[j] <= m
+    /\ pc="lw" => Pre /\ i \in 1..n /\ m \in Nat /\ m \in ran(0, i-1) /\ \A j \in 0..i-1 : f[j] <= m
+    /\ pc="l3" => Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i-1) /\ \A j \in 0..i-1 : f[j] <= m
+    /\ pc="l4" => Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i-1)
+                  /\ (\A j \in 0..i-1 : f[j] <= m) /\ f[i] > m
+    /\ pc="l5" => Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i) /\ \A j \in 0..i : f[j] <= m
+    /\ pc="l6" => Pre /\ i \in 1..n-1 /\ m \in Nat /\ m \in ran(0, i) /\ \A j \in 0..i : f[j] <= m
+    /\ pc="l7" => Pre /\ i \in 2..n /\ m \in Nat /\ m \in ran(0, i-1) /\ \A j \in 0..i-1 : f[j] <= m
+    /\ pc="l8" => Pre /\ i = n /\ m \in Nat /\ m \in ran(0, n-1) /\ \A j \in 0..n-1 : f[j] <= m
+(* Partial correctness: at the end, m is the maximum of f. *)
+safe == pc = "Done" => m \in ran(0, n-1) /\ \A j \in 0..n-1 : f[j] <= m
+
+----------------------
+(* A test list for TLC (amaximum.cfg: f <- ftest) *)
+ftest == [j \in 0..5 |-> (5*j + 3) % 7]
 =============================================================================
-
